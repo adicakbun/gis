@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "name": "Kecamatan_Depok",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"nama": "Tapos"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8870976317134, -6.432191134869405]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Beji"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.81564663219056, -6.380803970924802]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Bojongsari"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.74196816551489, -6.392991946367548]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Cilodong"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.85822499834487, -6.422928555681358]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Cimanggis"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.87568733328325, -6.372037700626262]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Cinere"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.78637890093009, -6.334524123935237]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Cipayung"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8043191222793, -6.4257670839060985]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Limo"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.77694785123478, -6.368424167322036]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Pancoran Mas"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.81980747822028, -6.404012112812578]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Sawangan"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.75970767266871, -6.405115513065013]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"nama": "Sukmajaya"},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.83594873299708, -6.396097805317242]
+      }
+    }
+  ]
+}

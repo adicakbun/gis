@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Peta Kecamatan Depok</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+background:#f0f8ff;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(135deg,#1a6dcc,#0d4a9e);
+color:white;
+padding:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.header-container{
+max-width:1200px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.logo-container{display:flex;align-items:center;gap:12px}
+
+.logo{
+background:white;
+border-radius:50%;
+width:50px;height:50px;
+display:flex;align-items:center;justify-content:center;
+}
+
+.logo i{color:#1a6dcc;font-size:22px}
+
+.search-container{position:relative}
+
+#searchInput{
+width:100%;
+padding:12px 15px 12px 40px;
+border-radius:30px;
+border:none;
+outline:none;
+}
+
+.search-icon{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:#777;
+}
+
+/* MAIN */
+.main-container{
+flex:1;
+display:flex;
+flex-direction:column;
+padding:15px;
+gap:15px;
+height:100%;
+}
+
+#map{
+flex:1;
+border-radius:15px;
+min-height:350px;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* SIDEBAR */
+.sidebar{
+background:white;
+border-radius:15px;
+padding:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
+display:flex;
+flex-direction:column;
+}
+
+.list{
+overflow-y:auto;
+max-height:300px;
+}
+
+.item{
+padding:12px;
+margin-bottom:10px;
+border-radius:10px;
+background:#f9fbfd;
+cursor:pointer;
+border-left:4px solid #1a6dcc;
+transition:0.2s;
+}
+
+.item:hover{
+background:white;
+transform:translateY(-2px);
+}
+
+/* DESKTOP */
+@media(min-width:768px){
+.main-container{
+flex-direction:row;
+}
+
+#map{flex:2;height:100%}
+
+.sidebar{
+width:320px;
+height:100%;
+}
+
+header{
+padding:20px;
+}
+
+.header-container{
+flex-direction:row;
+justify-content:space-between;
+align-items:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-container">
+
+<div class="logo-container">
+<div class="logo"><i class="fas fa-house"></i></div>
+<div>
+<h2>Peta Kecamatan Depok</h2>
+<p>Lokasi Kantor Kecamatan</p>
+</div>
+</div>
+
+<div class="search-container">
+<i class="fas fa-search search-icon"></i>
+<input type="text" id="searchInput" placeholder="Cari kecamatan...">
+</div>
+
+</div>
+</header>
+
+<div class="main-container">
+
+<div id="map"></div>
+
+<div class="sidebar">
+<h3>Daftar Kecamatan</h3>
+<div id="list" class="list"></div>
+</div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+<script>
+
+// INIT MAP
+const map = L.map('map').setView([-6.4,106.82],12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'© OpenStreetMap'
+}).addTo(map);
+
+// ICON RUMAH
+const icon = L.icon({
+iconUrl:'https://cdn-icons-png.flaticon.com/512/69/69524.png',
+iconSize:[32,32],
+iconAnchor:[16,32],
+popupAnchor:[0,-30]
+});
+
+// DATA AKURAT (YANG KAMU KASIH)
+const data = [
+{name:"Tapos",lat:-6.432191134869405,lng:106.8870976317134},
+{name:"Beji",lat:-6.380803970924802,lng:106.81564663219056},
+{name:"Bojongsari",lat:-6.392991946367548,lng:106.74196816551489},
+{name:"Cilodong",lat:-6.422928555681358,lng:106.85822499834487},
+{name:"Cimanggis",lat:-6.372037700626262,lng:106.87568733328325},
+{name:"Cinere",lat:-6.334524123935237,lng:106.78637890093009},
+{name:"Cipayung",lat:-6.4257670839060985,lng:106.8043191222793},
+{name:"Limo",lat:-6.368424167322036,lng:106.77694785123478},
+{name:"Pancoran Mas",lat:-6.404012112812578,lng:106.81980747822028},
+{name:"Sawangan",lat:-6.405115513065013,lng:106.75970767266871},
+{name:"Sukmajaya",lat:-6.396097805317242,lng:106.83594873299708}
+];
+
+// CLUSTER
+const cluster = L.markerClusterGroup();
+const list = document.getElementById("list");
+
+data.forEach(d => {
+
+let marker = L.marker([d.lat,d.lng],{icon})
+.bindPopup(`<b>${d.name}</b><br>${d.lat.toFixed(6)}, ${d.lng.toFixed(6)}`);
+
+cluster.addLayer(marker);
+
+// SIDEBAR
+let div = document.createElement("div");
+div.className = "item";
+
+div.innerHTML = `
+<b>${d.name}</b><br>
+${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}
+`;
+
+div.onclick = () => {
+map.setView([d.lat,d.lng],15);
+marker.openPopup();
+};
+
+list.appendChild(div);
+
+});
+
+map.addLayer(cluster);
+
+// SEARCH
+document.getElementById("searchInput").addEventListener("input", function(){
+let val = this.value.toLowerCase();
+
+document.querySelectorAll('.item').forEach((el,i)=>{
+el.style.display = data[i].name.toLowerCase().includes(val) ? 'block' : 'none';
+});
+});
+
+// FIX MAP RENDER
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+map.invalidateSize();
+},300);
+});
+
+</script>
+
+</body>
+</html>
